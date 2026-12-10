@@ -1,11 +1,10 @@
 {
-  "build": 1,
-  "changelog": "LIÊN QUÂN v1.0.0 — bản phát hành đầu tiên.",
-  "downloadURL": "https://github.com/quangbaong/up/releases/download/v1.0.0/LIEN_QUAN-v1.0.0.5013",
-  "minAppVersion": "3.2.22",
-  "packageID": "87C875AD-D074-4080-B151-9137EEEFCA82",
-  "schema": 1,
-  "sha256": "5cfeabbcf482d0781e7c01d50305d78926983f79e84ae6ac8d4985bd33a6cd37",
-  "sizeBytes": 746138,
-  "version": "1.0.0"
+  "build" : 2,
+  "downloadURL" : "https://github.com/quangbaong/up/releases/download/v1.0.1/LIEN_QUAN-v1.0.1.5013",
+  "packageID" : "87C875AD-D074-4080-B151-9137EEEFCA82",
+  "schema" : 1,
+  "sha256" : "45c6e79a2e27bc6daed6a5b0697efc924f190921005658f4c411d0c08174839e",
+  "signature" : "5bAYD+wTvq37zqvDLf2JENcAW6cLJv5wBXwcWTMH3AeIg2VkLYtKyushuq8ojEWKW5jjfXFfu2VQ5Rw3aXY3DQ==",
+  "sizeBytes" : 746332,
+  "version" : "1.0.1"
 }
