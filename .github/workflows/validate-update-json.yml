@@ -1,0 +1,74 @@
+name: Validate 5013 OTA Manifests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.json'
+      - 'patches/**/*.json'
+  pull_request:
+    paths:
+      - '*.json'
+      - 'patches/**/*.json'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifest schema
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, uuid, sys
+
+          HEX64 = re.compile(r'^[0-9a-f]{64}$')
+          errors = []
+
+          def validate_manifest(m, src):
+              if m.get("schema") != 1:
+                  errors.append(f"{src}: schema must be 1")
+              try:
+                  uuid.UUID(str(m.get("packageID", "")))
+              except Exception:
+                  errors.append(f"{src}: invalid packageID '{m.get('packageID')}'")
+              if not isinstance(m.get("version"), str) or not m["version"].strip():
+                  errors.append(f"{src}: version must be a non-empty string")
+              if not isinstance(m.get("build"), int) or m["build"] <= 0:
+                  errors.append(f"{src}: build must be an integer > 0")
+              sha = str(m.get("sha256", "")).strip().lower()
+              if not HEX64.match(sha):
+                  errors.append(f"{src}: sha256 must be 64 lowercase hex chars")
+              dl = str(m.get("downloadURL", "")).strip()
+              if not dl.startswith("https://"):
+                  errors.append(f"{src}: downloadURL must start with https://")
+              for idx, u in enumerate(m.get("mirrorURLs") or []):
+                  if not isinstance(u, str) or not u.strip().startswith("https://"):
+                      errors.append(f"{src}: mirrorURLs[{idx}] must start with https://")
+
+          files = list(pathlib.Path(".").glob("*.json")) + list(pathlib.Path(".").glob("patches/**/*.json"))
+          for f in sorted(set(files)):
+              try:
+                  data = json.loads(f.read_text(encoding="utf-8"))
+              except Exception as e:
+                  errors.append(f"{f}: invalid JSON ({e})")
+                  continue
+              if isinstance(data, dict) and "packages" in data:
+                  pkgs = data["packages"]
+                  if not isinstance(pkgs, list) or not pkgs:
+                      errors.append(f"{f}: packages must be a non-empty array")
+                  else:
+                      for i, item in enumerate(pkgs):
+                          validate_manifest(item, f"{f}#packages[{i}]")
+              elif isinstance(data, dict):
+                  validate_manifest(data, str(f))
+              else:
+                  errors.append(f"{f}: root JSON must be an object")
+
+          if errors:
+              print("FAILED manifest validation:", file=sys.stderr)
+              for e in errors:
+                  print(" -", e, file=sys.stderr)
+              sys.exit(1)
+          print(f"PASS: validated {len(files)} OTA manifest file(s).")
+          PY

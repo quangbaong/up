@@ -1,0 +1,29 @@
+{
+  "packages": [
+    {
+      "build": 1,
+      "changelog": "Gói bản vá A v1.0.0 (tải chính từ GitHub Releases, dự phòng Google Drive).",
+      "downloadURL": "https://github.com/quangbaong/up/releases/download/pack-a-v1.0.0/PackA-v1.0.0.5013",
+      "minAppVersion": "3.2.22",
+      "mirrorURLs": [
+        "https://drive.google.com/file/d/THAY_ID_GOOGLE_DRIVE_PACK_A/view?usp=sharing"
+      ],
+      "packageID": "550E8400-E29B-41D4-A716-446655440000",
+      "schema": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sizeBytes": 0,
+      "version": "1.0.0"
+    },
+    {
+      "build": 1,
+      "changelog": "Gói bản vá B v1.0.0 (tải trực tiếp từ Google Drive, app 5013 tự chuẩn hóa link tải thẳng).",
+      "downloadURL": "https://drive.google.com/file/d/THAY_ID_GOOGLE_DRIVE_PACK_B/view?usp=sharing",
+      "minAppVersion": "3.2.22",
+      "packageID": "123E4567-E89B-12D3-A456-426614174000",
+      "schema": 1,
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sizeBytes": 0,
+      "version": "1.0.0"
+    }
+  ]
+}
