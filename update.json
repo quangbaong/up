@@ -1,14 +1,11 @@
 {
   "build": 1,
-  "changelog": "Bản phát hành mẫu v1.0.0 — dán đè bằng nội dung từ nút 'Xuất bản bản cập nhật' trong app 5013.",
-  "downloadURL": "https://github.com/quangbaong/up/releases/download/v1.0.0/SamplePatch-v1.0.0.5013",
+  "changelog": "LIÊN QUÂN v1.0.0 — bản phát hành đầu tiên.",
+  "downloadURL": "https://github.com/quangbaong/up/releases/download/v1.0.0/LIEN_QUAN-v1.0.0.5013",
   "minAppVersion": "3.2.22",
-  "mirrorURLs": [
-    "https://drive.google.com/file/d/THAY_ID_GOOGLE_DRIVE_CUA_BAN/view?usp=sharing"
-  ],
-  "packageID": "550E8400-E29B-41D4-A716-446655440000",
+  "packageID": "87C875AD-D074-4080-B151-9137EEEFCA82",
   "schema": 1,
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "sizeBytes": 0,
+  "sha256": "5cfeabbcf482d0781e7c01d50305d78926983f79e84ae6ac8d4985bd33a6cd37",
+  "sizeBytes": 746138,
   "version": "1.0.0"
 }
